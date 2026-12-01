@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rules:
+    name: Java rules + replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: rules · replay-cli 단위 테스트
+        working-directory: mod
+        run: ./gradlew -PskipFabric test
+      - name: 저장된 제안 JSONL 리플레이 (최종 위반 0건이어야 통과)
+        working-directory: mod
+        run: ./gradlew -PskipFabric :replay-cli:run --args="../eval/samples/replay_smoke.jsonl"
+
+  fabric:
+    name: Fabric mod build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: 모드 빌드 (rules jar-in-jar 포함)
+        working-directory: mod
+        run: ./gradlew :fabric:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-npc-mod
+          path: mod/fabric/build/libs/*.jar
+
+  sidecar:
+    name: Python sidecar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: 의존성
+        working-directory: sidecar
+        run: uv sync
+      - name: pytest (LLM은 목)
+        working-directory: sidecar
+        run: uv run pytest -q
+      - name: 스키마 파일이 모델과 같은지
+        working-directory: sidecar
+        run: uv run python -m app.export_schema --check
+      - name: 평가 러너 스모크 (scripted)
+        working-directory: sidecar
+        run: uv run python ../eval/runner/run.py --llm scripted --out /tmp/eval-smoke
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: 러너 결과를 rules로 리플레이
+        working-directory: mod
+        run: ./gradlew -PskipFabric :replay-cli:run --args="/tmp/eval-smoke/proposals.jsonl"
