@@ -1,0 +1,8 @@
+{
+  "entity.ainpc.hans": "Hans",
+  "ainpc.dialogue.title": "Talking to %s",
+  "ainpc.dialogue.input": "Type and press Enter",
+  "ainpc.dialogue.thinking": "...(thinking)",
+  "ainpc.dialogue.accept": "Accept request",
+  "ainpc.dialogue.you": "You"
+}

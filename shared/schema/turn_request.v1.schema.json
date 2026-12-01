@@ -1,0 +1,214 @@
+{
+  "$defs": {
+    "Intent": {
+      "enum": [
+        "none",
+        "small_talk",
+        "offer_quest",
+        "check_turn_in",
+        "refuse",
+        "end_conversation"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "PlayerInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "uuid": {
+          "title": "Uuid",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uuid",
+        "name"
+      ],
+      "title": "PlayerInfo",
+      "type": "object"
+    },
+    "QuestView": {
+      "additionalProperties": false,
+      "description": "코드가 계산해 넘기는 퀘스트 정보. LLM은 이 목록 밖을 알 수 없다.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Progress"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "state"
+      ],
+      "title": "QuestView",
+      "type": "object"
+    },
+    "Relationship": {
+      "additionalProperties": false,
+      "properties": {
+        "affinity": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Affinity",
+          "type": "integer"
+        },
+        "tier": {
+          "$ref": "#/$defs/Tier"
+        },
+        "first_met_day": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Met Day"
+        },
+        "known_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NPC가 알고 있는 플레이어 이름",
+          "title": "Known Name"
+        },
+        "quests": {
+          "items": {
+            "$ref": "#/$defs/QuestView"
+          },
+          "title": "Quests",
+          "type": "array"
+        },
+        "completed_quest_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Completed Quest Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "affinity",
+        "tier"
+      ],
+      "title": "Relationship",
+      "type": "object"
+    },
+    "Tier": {
+      "enum": [
+        "HOSTILE",
+        "WARY",
+        "NEUTRAL",
+        "FRIENDLY",
+        "TRUSTED"
+      ],
+      "title": "Tier",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "모드 → 사이드카. 관계 상태와 허용 목록은 모두 Java rules가 계산한 값.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "world_id": {
+      "title": "World Id",
+      "type": "string"
+    },
+    "npc_id": {
+      "default": "hans",
+      "title": "Npc Id",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "player": {
+      "$ref": "#/$defs/PlayerInfo"
+    },
+    "utterance": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Utterance",
+      "type": "string"
+    },
+    "relationship": {
+      "$ref": "#/$defs/Relationship"
+    },
+    "allowed_intents": {
+      "items": {
+        "$ref": "#/$defs/Intent"
+      },
+      "title": "Allowed Intents",
+      "type": "array"
+    },
+    "offerable_quest_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Offerable Quest Ids",
+      "type": "array"
+    },
+    "turn_in_ready_quest_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Turn In Ready Quest Ids",
+      "type": "array"
+    },
+    "recent_events": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Recent Events",
+      "type": "array"
+    }
+  },
+  "required": [
+    "world_id",
+    "session_id",
+    "player",
+    "utterance",
+    "relationship",
+    "allowed_intents"
+  ],
+  "title": "TurnRequest",
+  "type": "object"
+}

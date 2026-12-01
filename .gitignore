@@ -1,0 +1,17 @@
+# Gradle / Java
+mod/.gradle/
+mod/**/build/
+mod/run/
+mod/**/out/
+*.class
+
+# Python
+sidecar/.venv/
+sidecar/data/
+__pycache__/
+.pytest_cache/
+
+# IDE
+.idea/
+*.iml
+.vscode/

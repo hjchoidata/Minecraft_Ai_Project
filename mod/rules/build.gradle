@@ -1,0 +1,29 @@
+plugins {
+    id 'java-library'
+}
+
+description = '게임 규칙 엔진: 호감도, 퀘스트 상태기계, LLM 제안의 최종 판정. 마인크래프트 의존성 없음.'
+
+dependencies {
+    api "com.google.code.gson:gson:${gson_version}"
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def sharedDir = rootProject.file('../shared')
+
+// 사이드카와 같은 규칙 데이터(shared/content)를 jar 안에 넣는다.
+processResources {
+    from(new File(sharedDir, 'content')) {
+        into 'ainpc/content'
+        include '*.json', 'npc/*.json'
+    }
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'ainpc.schemaDir', new File(sharedDir, 'schema').absolutePath
+    inputs.dir(new File(sharedDir, 'schema'))
+}

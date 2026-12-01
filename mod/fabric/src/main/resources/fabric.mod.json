@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "ainpc",
+  "version": "${version}",
+  "name": "AI NPC",
+  "description": "플레이어를 기억하고 관계에 따라 말투와 행동이 바뀌는 LLM NPC. 규칙은 코드가, 대사는 LLM이.",
+  "authors": ["hjchoidata"],
+  "contact": { "sources": "https://github.com/hjchoidata/Minecraft_Ai_Project" },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.hjchoidata.ainpc.AiNpcMod"],
+    "client": ["io.github.hjchoidata.ainpc.client.AiNpcClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
