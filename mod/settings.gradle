@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'ai-npc'
+
+// rules, replay-cli: 순수 Java (마인크래프트 의존성 없음)
+include 'rules', 'replay-cli'
+
+// fabric: Fabric Loom과 마인크래프트를 내려받으므로, 네트워크가 막힌 환경이나
+// 규칙만 빠르게 테스트할 때는 `./gradlew -PskipFabric test` 로 뺄 수 있다.
+if (!providers.gradleProperty('skipFabric').isPresent()) {
+    include 'fabric'
+}
