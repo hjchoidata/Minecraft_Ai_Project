@@ -1,0 +1,28 @@
+plugins {
+    id 'application'
+}
+
+description = '평가 JSONL(LLM 제안)을 rules로 리플레이해 최종 위반율·제안 위반율을 계산하는 CLI'
+
+dependencies {
+    implementation project(':rules')
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'io.github.hjchoidata.ainpc.replay.ReplayCli'
+}
+
+def evalDir = rootProject.file('../eval')
+
+run {
+    workingDir = rootProject.projectDir
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'ainpc.evalDir', evalDir.absolutePath
+}
