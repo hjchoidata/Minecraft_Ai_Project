@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "description": "대화 종료 시 LLM이 만드는 요약.",
+  "properties": {
+    "summary": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Tags",
+      "type": "array"
+    },
+    "importance": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Importance",
+      "type": "integer"
+    },
+    "facts": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Facts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "summary",
+    "importance"
+  ],
+  "title": "SessionSummary",
+  "type": "object"
+}

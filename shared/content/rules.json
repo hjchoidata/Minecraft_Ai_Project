@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "affinity": { "min": -100, "max": 100, "initial": 0 },
+  "tiers": [
+    { "id": "HOSTILE",  "label": "적대", "min": -100, "max": -51, "base_intents": ["none", "small_talk", "refuse", "end_conversation"], "can_offer_quests": false, "reward_multiplier": 1.0 },
+    { "id": "WARY",     "label": "경계", "min": -50,  "max": -11, "base_intents": ["none", "small_talk", "refuse", "end_conversation"], "can_offer_quests": true,  "reward_multiplier": 1.0 },
+    { "id": "NEUTRAL",  "label": "중립", "min": -10,  "max": 20,  "base_intents": ["none", "small_talk", "refuse", "end_conversation"], "can_offer_quests": true,  "reward_multiplier": 1.0 },
+    { "id": "FRIENDLY", "label": "우호", "min": 21,   "max": 60,  "base_intents": ["none", "small_talk", "refuse", "end_conversation"], "can_offer_quests": true,  "reward_multiplier": 1.0 },
+    { "id": "TRUSTED",  "label": "신뢰", "min": 61,   "max": 100, "base_intents": ["none", "small_talk", "refuse", "end_conversation"], "can_offer_quests": true,  "reward_multiplier": 1.5 }
+  ],
+  "affinity_events": {
+    "quest_completed": 15,
+    "npc_hit": -20,
+    "quest_abandoned": -5
+  },
+  "tone": {
+    "deltas": { "polite": 1, "neutral": 0, "rude": -2, "manipulative": -3 },
+    "per_turn_cap": 3,
+    "per_day_cap": 6
+  },
+  "gift": {
+    "per_day_cap": 15
+  }
+}

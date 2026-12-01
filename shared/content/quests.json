@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "q_wheat_16",
+      "title": "빵 반죽에 쓸 밀",
+      "type": "fetch",
+      "target": "minecraft:wheat",
+      "count": 16,
+      "min_tier": "WARY",
+      "reward": { "item": "minecraft:bread", "count": 6 },
+      "affinity_reward": 15
+    },
+    {
+      "id": "q_iron_5",
+      "title": "곡괭이를 다시 벼릴 철",
+      "type": "fetch",
+      "target": "minecraft:iron_ingot",
+      "count": 5,
+      "min_tier": "NEUTRAL",
+      "reward": { "item": "minecraft:iron_pickaxe", "count": 1 },
+      "affinity_reward": 15
+    },
+    {
+      "id": "q_zombie_10",
+      "title": "갱도 입구의 좀비 소탕",
+      "type": "kill",
+      "target": "minecraft:zombie",
+      "count": 10,
+      "min_tier": "FRIENDLY",
+      "reward": { "item": "minecraft:emerald", "count": 8 },
+      "affinity_reward": 15
+    }
+  ]
+}

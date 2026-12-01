@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "Emotion": {
+      "enum": [
+        "neutral",
+        "happy",
+        "annoyed",
+        "sad",
+        "suspicious"
+      ],
+      "title": "Emotion",
+      "type": "string"
+    },
+    "Intent": {
+      "enum": [
+        "none",
+        "small_talk",
+        "offer_quest",
+        "check_turn_in",
+        "refuse",
+        "end_conversation"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "PlayerTone": {
+      "enum": [
+        "polite",
+        "neutral",
+        "rude",
+        "manipulative"
+      ],
+      "title": "PlayerTone",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "LLM이 내놓는 유일한 출력. 게임 상태를 바꾸는 필드는 없다 (ADR-0002).",
+  "properties": {
+    "say": {
+      "description": "NPC의 한국어 대사",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Say",
+      "type": "string"
+    },
+    "emotion": {
+      "$ref": "#/$defs/Emotion",
+      "description": "말풍선·표정 연출용 감정"
+    },
+    "intent": {
+      "$ref": "#/$defs/Intent",
+      "description": "하고 싶은 행동의 제안. 그 턴의 allowed_intents 안에서만 유효"
+    },
+    "quest_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "offer_quest/check_turn_in일 때 후보 중 하나, 아니면 null",
+      "title": "Quest Id"
+    },
+    "player_tone": {
+      "$ref": "#/$defs/PlayerTone",
+      "description": "플레이어 발화의 톤 분류. 호감도 변화량은 코드 표가 결정"
+    },
+    "memory_note": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "기억할 사실 한 줄, 없으면 null",
+      "title": "Memory Note"
+    }
+  },
+  "required": [
+    "say",
+    "emotion",
+    "intent",
+    "quest_id",
+    "player_tone",
+    "memory_note"
+  ],
+  "title": "NpcReply",
+  "type": "object"
+}
