@@ -1,0 +1,8 @@
+{
+  "entity.ainpc.hans": "한스",
+  "ainpc.dialogue.title": "%s와(과) 대화",
+  "ainpc.dialogue.input": "하고 싶은 말을 입력하고 Enter",
+  "ainpc.dialogue.thinking": "…(생각 중)",
+  "ainpc.dialogue.accept": "부탁 수락",
+  "ainpc.dialogue.you": "나"
+}

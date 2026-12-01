@@ -1,0 +1,38 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+description = 'Fabric 1.21.1 모드: NPC 엔티티, 대화 화면, 사이드카 클라이언트, rules 판정 적용, 세이브'
+
+base {
+    archivesName = 'ai-npc'
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        ainpc {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    // MC 의존성 없는 규칙 엔진을 모드 jar 안에 함께 넣는다 (jar-in-jar)
+    implementation project(':rules')
+    include project(':rules')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
