@@ -7,6 +7,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,7 +55,8 @@ public record Content(RulesConfig rules, Map<String, QuestDefinition> quests, Li
             for (QuestDefinition q : questFile.quests()) {
                 quests.put(q.id(), q);
             }
-            return new Content(rules, Map.copyOf(quests), List.copyOf(fallback.lines()));
+            // quests.json 순서를 유지한다 (Map.copyOf는 순서를 보장하지 않음)
+            return new Content(rules, Collections.unmodifiableMap(quests), List.copyOf(fallback.lines()));
         } catch (IOException e) {
             throw new IllegalStateException("규칙 데이터를 읽지 못함", e);
         }
